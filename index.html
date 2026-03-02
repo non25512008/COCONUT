@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="COCONUT DRINKS - มะพร้าวปั่นสด & มะพร้าวถอดเสื้อ สดใหม่ทุกวัน">
+    <title>COCONUT DRINKS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+        --bg-primary:#050a05;--bg-secondary:#0a1a0a;--bg-card:rgba(16,32,16,.65);
+        --emerald-400:#34d399;--emerald-500:#10b981;--emerald-600:#059669;--emerald-700:#047857;
+        --gold-400:#fbbf24;--gold-500:#f59e0b;
+        --text-primary:#f0fdf4;--text-secondary:#bbf7d0;--text-muted:#6ee7b7;
+        --glass:rgba(16,40,16,.55);--glass-border:rgba(52,211,153,.15);
+        --radius:20px;
+        --shadow-glow:0 0 40px rgba(16,185,129,.15);
+        --shadow-card:0 8px 32px rgba(0,0,0,.4);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Kanit',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* ===== SPLASH ===== */
+    #splash{position:fixed;inset:0;z-index:9999;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+    #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+    #splash .logo-wrap{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:splashPulse 1.5s ease-in-out infinite}
+    #splash .logo-wrap img{width:80px;height:80px;object-fit:contain}
+    @keyframes splashPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px rgba(52,211,153,.4))}50%{transform:scale(1.08);filter:drop-shadow(0 0 40px rgba(52,211,153,.7))}}
+    #splash .bar{width:120px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:24px;overflow:hidden}
+    #splash .bar-fill{width:0;height:100%;background:linear-gradient(90deg,var(--emerald-500),var(--gold-500));border-radius:3px;animation:loadBar 1.8s ease-in-out forwards}
+    @keyframes loadBar{to{width:100%}}
+
+    /* ===== MESH BG ===== */
+    .mesh-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+    .mesh-bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;animation:orbFloat 12s ease-in-out infinite}
+    .mesh-bg .orb:nth-child(1){width:400px;height:400px;background:var(--emerald-500);top:-10%;left:-10%;animation-delay:0s}
+    .mesh-bg .orb:nth-child(2){width:350px;height:350px;background:var(--gold-500);bottom:-10%;right:-10%;animation-delay:-4s}
+    .mesh-bg .orb:nth-child(3){width:300px;height:300px;background:var(--emerald-400);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-8s}
+    @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.1)}66%{transform:translate(-20px,30px) scale(.9)}}
+
+    /* ===== PARTICLES ===== */
+    #particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+    /* ===== STICKY NAV ===== */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+    .navbar.scrolled{background:rgba(5,10,5,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:8px 20px}
+    .nav-brand{display:flex;align-items:center;gap:10px}
+    .nav-brand img{width:36px;height:36px;object-fit:contain;border-radius:50%}
+    .nav-brand span{font-family:'Inter',sans-serif;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--emerald-400),var(--gold-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{display:flex;gap:6px}
+    .nav-links a{color:var(--text-muted);text-decoration:none;font-size:12px;font-weight:400;padding:6px 12px;border-radius:20px;transition:all .3s;border:1px solid transparent}
+    .nav-links a:hover,.nav-links a.active{color:var(--text-primary);background:var(--glass);border-color:var(--glass-border)}
+    .nav-status{display:flex;align-items:center;gap:6px;font-size:11px;padding:5px 12px;border-radius:20px}
+    .nav-status.open{background:rgba(16,185,129,.15);color:var(--emerald-400);border:1px solid rgba(16,185,129,.25)}
+    .nav-status.closed{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+    .nav-status .dot{width:6px;height:6px;border-radius:50%;animation:dotPulse 2s infinite}
+    .nav-status.open .dot{background:var(--emerald-400)}
+    .nav-status.closed .dot{background:#f87171}
+    @keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* ===== HERO ===== */
+    .hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;overflow:hidden}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:30px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);font-size:12px;color:var(--emerald-400);margin-bottom:24px;animation:fadeUp .8s ease-out}
+    .hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald-400);animation:dotPulse 2s infinite}
+    .hero-title{font-size:clamp(32px,8vw,56px);font-weight:800;line-height:1.1;margin-bottom:16px;animation:fadeUp 1s ease-out .2s both}
+    .hero-title .grad{background:linear-gradient(135deg,var(--emerald-400),var(--gold-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-sub{font-size:clamp(14px,3.5vw,18px);font-weight:300;color:var(--text-muted);max-width:400px;margin:0 auto 32px;line-height:1.7;animation:fadeUp 1s ease-out .4s both}
+    .hero-cta{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;background:linear-gradient(135deg,var(--emerald-500),var(--emerald-700));color:#fff;font-family:'Kanit';font-size:15px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 24px rgba(16,185,129,.3);animation:fadeUp 1s ease-out .6s both}
+    .hero-cta:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(16,185,129,.5)}
+    .hero-cta .arrow{transition:transform .3s}
+    .hero-cta:hover .arrow{transform:translateX(4px)}
+    .hero-float{margin-top:40px;animation:fadeUp 1.2s ease-out .8s both}
+    .hero-float img{width:clamp(180px,50vw,280px);filter:drop-shadow(0 20px 60px rgba(16,185,129,.3));animation:heroFloat 5s ease-in-out infinite}
+    @keyframes heroFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+
+    /* ===== SECTION ===== */
+    .section{position:relative;z-index:2;padding:80px 20px;max-width:600px;margin:0 auto}
+    .section-label{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:20px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15);font-size:11px;color:var(--emerald-400);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+    .section-heading{font-size:clamp(24px,6vw,36px);font-weight:700;margin-bottom:8px}
+    .section-heading .accent{color:var(--emerald-400)}
+    .section-desc{font-size:14px;color:var(--text-muted);font-weight:300;line-height:1.7;margin-bottom:32px}
+
+    /* ===== MENU PILLS ===== */
+    .menu-pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .menu-pills::-webkit-scrollbar{display:none}
+    .pill{padding:8px 18px;border-radius:30px;font-family:'Kanit';font-size:13px;font-weight:400;cursor:pointer;transition:all .35s;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-muted);white-space:nowrap;flex-shrink:0}
+    .pill.active{background:linear-gradient(135deg,var(--emerald-500),var(--emerald-700));color:#fff;border-color:transparent;box-shadow:0 4px 20px rgba(16,185,129,.3)}
+
+    /* ===== PRODUCT CARDS ===== */
+    .products-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .p-card{background:var(--bg-card);backdrop-filter:blur(20px);border-radius:var(--radius);border:1px solid var(--glass-border);overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);cursor:default}
+    .p-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-glow);border-color:rgba(52,211,153,.3)}
+    .p-card-img{position:relative;height:200px;background:linear-gradient(135deg,rgba(16,40,16,.8),rgba(10,26,10,.9));display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .p-card-img img,.p-card-img svg{height:140px;width:auto;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.3));animation:gentleFloat 4s ease-in-out infinite}
+    @keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .p-badge{position:absolute;top:12px;right:12px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500;background:linear-gradient(135deg,var(--emerald-500),var(--emerald-700));color:#fff}
+    .p-card-body{padding:20px}
+    .p-card-name{font-size:18px;font-weight:600;margin-bottom:4px}
+    .p-card-desc{font-size:12.5px;font-weight:300;color:var(--text-muted);line-height:1.6;margin-bottom:14px}
+    .p-price{display:inline-flex;align-items:baseline;gap:4px;padding:8px 20px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.15)}
+    .p-price-num{font-family:'Inter';font-size:32px;font-weight:700;background:linear-gradient(135deg,var(--emerald-400),var(--gold-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+    .p-price-unit{font-size:14px;color:var(--text-muted)}
+    .p-chips{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+    .p-chip{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:20px;font-size:11px;color:var(--text-muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:all .3s}
+    .p-chip:hover{border-color:var(--glass-border);background:rgba(52,211,153,.06)}
+
+
+
+    /* ===== LOCATION ===== */
+    .loc-card{background:var(--bg-card);backdrop-filter:blur(20px);border-radius:var(--radius);border:1px solid var(--glass-border);overflow:hidden}
+    .loc-map{width:100%;height:220px}
+    .loc-map iframe{width:100%;height:100%;border:none;filter:brightness(.8) contrast(1.1) saturate(.8)}
+    .loc-body{padding:24px}
+    .loc-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .loc-ico{width:40px;height:40px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .loc-label{font-size:12px;color:var(--text-muted);font-weight:300}
+    .loc-value{font-size:14px;font-weight:400}
+    .loc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:linear-gradient(135deg,var(--emerald-500),var(--emerald-700));color:#fff;border:none;border-radius:14px;font-family:'Kanit';font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .3s;margin-top:8px;box-shadow:0 4px 24px rgba(16,185,129,.25)}
+    .loc-btn:hover{transform:translateY(-3px);box-shadow:0 8px 36px rgba(16,185,129,.4)}
+
+
+
+    /* ===== FOOTER ===== */
+    .footer{position:relative;z-index:2;text-align:center;padding:40px 20px 60px;border-top:1px solid var(--glass-border)}
+    .footer-brand{font-family:'Inter';font-weight:700;font-size:18px;background:linear-gradient(135deg,var(--emerald-400),var(--gold-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+    .footer p{font-size:12px;color:var(--text-muted);font-weight:300}
+    .footer-socials{display:flex;justify-content:center;gap:12px;margin:16px 0}
+    .footer-socials a{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all .3s}
+    .footer-socials a:hover{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.3);transform:translateY(-3px)}
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.vis{opacity:1;transform:translateY(0)}
+    .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+    /* ===== RESPONSIVE ===== */
+    @media(min-width:520px){.products-grid{grid-template-columns:repeat(2,1fr)}.p-card-img{height:180px}}
+    @media(min-width:768px){.section{max-width:720px;padding:100px 40px}.hero{padding:120px 40px 80px}.loc-map{height:280px}}
+    </style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash"><div class="logo-wrap"><img src="https://cdn.phototourl.com/uploads/2026-02-24-06ff38e3-a35f-438e-9762-4d7ff07f05f5.png" alt="Logo"></div><div class="bar"><div class="bar-fill"></div></div></div>
+
+<!-- Mesh BG -->
+<div class="mesh-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- Particles -->
+<canvas id="particles"></canvas>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-brand"><img src="https://cdn.phototourl.com/uploads/2026-02-24-06ff38e3-a35f-438e-9762-4d7ff07f05f5.png" alt="Logo"><span>COCONUT DRINKS</span></div>
+    <div style="display:flex;align-items:center;gap:8px;">
+        <div class="nav-links"><a href="#menu">เมนู</a><a href="#location">แผนที่</a></div>
+        <div class="nav-status" id="navStatus"><span class="dot"></span><span id="navStatusText">เปิด</span></div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="hero-badge"><span class="pulse"></span> สดใหม่ทุกวัน</div>
+    <h1 class="hero-title">มะพร้าว<br><span class="grad">สดจากสวน</span></h1>
+    <p class="hero-sub">เครื่องดื่มมะพร้าวแท้ 100% ปั่นสดใหม่ทุกแก้ว หอมมัน เย็นชื่นใจ ไม่ใส่สารกันเสีย</p>
+    <a href="#menu" class="hero-cta">ดูเมนูเลย <span class="arrow">→</span></a>
+    <div class="hero-float"><img src="https://cdn.phototourl.com/uploads/2026-02-26-96c242c4-b8fe-43c9-b960-ead250302268.png" alt="Coconut"></div>
+</section>
+
+<!-- Menu -->
+<section class="section" id="menu">
+    <div class="reveal"><span class="section-label">🍹 เมนูของเรา</span></div>
+    <h2 class="section-heading reveal d1">เครื่องดื่ม<span class="accent"></span></h2>
+    <p class="section-desc reveal d2">คัดสรรมะพร้าวน้ำหอมคุณภาพเยี่ยมจากสวน ปรุงสดใหม่ทุกแก้วด้วยความใส่ใจ</p>
+
+    <div class="menu-pills reveal d3">
+        <button class="pill active" data-cat="all">🥥 ทั้งหมด</button>
+        <button class="pill" data-cat="coconut">🥤 มะพร้าว</button>
+        <button class="pill" data-cat="longan">🍈 ลำไย</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+        <!-- Cards injected by JS -->
+    </div>
+</section>
+
+
+
+<!-- Location -->
+<section class="section" id="location">
+    <div class="reveal"><span class="section-label">📍 พิกัดร้าน</span></div>
+    <h2 class="section-heading reveal d1">มาหา<span class="accent">เราได้ที่นี่</span></h2>
+    <p class="section-desc reveal d2">แวะมาลิ้มลองความอร่อยกันได้เลย!</p>
+    <div class="loc-card reveal d3">
+        <div class="loc-map"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=12.880745,100.896875&zoom=17&language=th" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="loc-body">
+            <div class="loc-row"><div class="loc-ico">📍</div><div><div class="loc-label">ที่อยู่</div><div class="loc-value">ร้านนํ้ามะพร้าว</div></div></div>
+            <div class="loc-row"><div class="loc-ico">🕐</div><div><div class="loc-label">เวลาทำการ</div><div class="loc-value">10:00 - 22:00 น. ทุกวัน</div></div></div>
+
+            <a class="loc-btn" href="https://maps.app.goo.gl/ZMawbMjmJmrTRuX17" target="_blank" rel="noopener noreferrer">🧭 นำทางไปร้าน</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-brand">COCONUT DRINKS</div>
+
+    <p>Made with 💚 by NONTHAWAT</p>
+    <p style="margin-top:4px;font-size:11px;opacity:.5">© 2026 COCONUT DRINKS. All rights reserved.</p>
+</footer>
+
+
+
+<script>
+// ===== SPLASH =====
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('splash').classList.add('hide'),2200)});
+
+// ===== PARTICLES =====
+(function(){const c=document.getElementById('particles'),x=c.getContext('2d');let w,h,dots=[];function resize(){w=c.width=innerWidth;h=c.height=innerHeight}resize();addEventListener('resize',resize);for(let i=0;i<50;i++)dots.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.5,dx:Math.random()*.3-.15,dy:Math.random()*-.4-.1,o:Math.random()*.25+.03});function draw(){x.clearRect(0,0,w,h);dots.forEach(d=>{d.x+=d.dx;d.y+=d.dy;if(d.y<-10){d.y=h+10;d.x=Math.random()*w}if(d.x<-10||d.x>w+10)d.dx*=-1;x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);x.fillStyle=`rgba(52,211,153,${d.o})`;x.fill()});requestAnimationFrame(draw)}draw()})();
+
+// ===== NAVBAR SCROLL =====
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nb.classList.toggle('scrolled',scrollY>60)});
+
+// ===== STORE STATUS =====
+(function(){const o={timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false};const h=parseInt(new Intl.DateTimeFormat('en-US',o).format(new Date()),10);const s=document.getElementById('navStatus');const t=document.getElementById('navStatusText');const isOpen=h>=10&&h<22;if(isOpen){s.classList.add('open');t.textContent='เปิดอยู่'}else{s.classList.add('closed');t.textContent='ปิดแล้ว'}})();
+
+// ===== PRODUCTS DATA =====
+const products=[
+{cat:'coconut',name:'มะพร้าวปั่น 🥤',desc:'มะพร้าวน้ำหอมปั่นสดเข้มข้น หอมมัน เย็นชื่นใจ ไม่ใส่สารกันเสีย',price:35,img:'https://cdn.phototourl.com/uploads/2026-02-26-96c242c4-b8fe-43c9-b960-ead250302268.png',chips:['🥥 มะพร้าวแท้100%','❄️ เย็นฉ่ำ','🌿 ไร้สารกันเสีย','✨ ปั่นสดใหม่']},
+{cat:'coconut',name:'มะพร้าวถอดเสื้อ 🥥',desc:'มะพร้าวน้ำหอมปอกเปลือกสดๆ เนื้อนุ่ม น้ำหวาน หอมธรรมชาติ',price:30,img:'https://cdn.phototourl.com/uploads/2026-02-26-438606ad-9f66-482d-a0ef-bbf75730f620.png',chips:['🥥 น้ำหอม','🧊 เสิร์ฟเย็น','💎 เนื้อนุ่ม','🌴 สดจากสวน']},
+{cat:'coconut',name:'น้ำมะพร้าว 💧',desc:'น้ำมะพร้าวน้ำหอมแท้ 100% หอมหวานชื่นใจ สดใหม่จากสวน',price:20,img:'https://cdn.phototourl.com/uploads/2026-02-26-dc5a3497-682a-466e-bd6d-77e74b4743ff.png',chips:['💧 แท้100%','🌿 ธรรมชาติ','🧊 เสิร์ฟเย็น','✨ สดชื่น']},
+{cat:'longan',name:'น้ำลำไย 🍈',desc:'น้ำลำไยสดคั้น หอมหวานธรรมชาติ ดื่มแล้วสดชื่น ชุ่มคอ',price:30,img:'https://cdn.phototourl.com/uploads/2026-03-02-0fe4e952-c953-4e96-8026-cd762d30721e.png',emoji:'🍈',chips:['🍈 ลำไยสด','🧊 เสิร์ฟเย็น','🌿 ธรรมชาติ','✨ หอมหวาน']},
+{cat:'longan',name:'น้ำลำไยใบเตย 🍃',desc:'น้ำลำไยผสมใบเตยหอม กลิ่นหอมละมุน รสชาติกลมกล่อม',price:30,img:'https://cdn.phototourl.com/uploads/2026-03-02-bb4fbc80-dcd3-46de-af36-ccb5cb5552d7.png',emoji:'🍃',chips:['🍈 ลำไยสด','🍃 ใบเตยหอม','🧊 เสิร์ฟเย็น','✨ หอมละมุน']}
+];
+
+function renderProducts(filter='all'){
+    const grid=document.getElementById('productsGrid');
+    const filtered=filter==='all'?products:products.filter(p=>p.cat===filter);
+    grid.innerHTML='';
+    filtered.forEach((p,i)=>{
+        const card=document.createElement('div');
+        card.className='p-card reveal'+(i<4?' d'+(i+1):'');
+        const visual=p.img
+            ?`<img src="${p.img}" alt="${p.name}">`
+            :`<svg width="120" height="120" viewBox="0 0 140 140"><circle cx="70" cy="70" r="55" fill="rgba(52,211,153,.15)"/><circle cx="70" cy="70" r="38" fill="rgba(52,211,153,.1)"/><text x="70" y="82" text-anchor="middle" font-size="48">${p.emoji}</text></svg>`;
+        card.innerHTML=`<div class="p-card-img">${p.badge?`<div class="p-badge">${p.badge}</div>`:''}${visual}</div><div class="p-card-body"><div class="p-card-name">${p.name}</div><div class="p-card-desc">${p.desc}</div><div class="p-price"><span class="p-price-num" data-target="${p.price}">0</span><span class="p-price-unit">บาท</span></div><div class="p-chips">${p.chips.map(c=>`<span class="p-chip">${c}</span>`).join('')}</div></div>`;
+        grid.appendChild(card);
+    });
+    // Re-observe reveals & prices
+    document.querySelectorAll('.p-card.reveal').forEach(el=>revObs.observe(el));
+    document.querySelectorAll('.p-price-num').forEach(el=>priceObs.observe(el));
+}
+
+// Pills
+document.querySelectorAll('.pill').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.cat);
+    });
+});
+
+// ===== PRICE ANIMATION =====
+function runNum(el){
+    const target=+el.dataset.target;if(parseInt(el.textContent)===target)return;
+    el.textContent='0';const dur=1000,start=performance.now();
+    const ease=t=>t*(2-t);
+    function step(now){const p=Math.min((now-start)/dur,1);el.textContent=Math.floor(ease(p)*target);if(p<1)requestAnimationFrame(step);else el.textContent=target}
+    requestAnimationFrame(step);
+}
+const priceObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){runNum(e.target);priceObs.unobserve(e.target)}})},{threshold:.5});
+
+// ===== SCROLL REVEAL =====
+const revObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');revObs.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// ===== FLOATING EMOJIS =====
+const emojis=['🥥','🌴','🥤','✨','🧊','💚','🍃'];
+setInterval(()=>{const em=document.createElement('div');em.style.cssText=`position:fixed;font-size:24px;pointer-events:none;z-index:0;opacity:.1;left:${Math.random()*100}vw;bottom:-30px;animation:floatE ${7+Math.random()*6}s linear forwards`;em.textContent=emojis[Math.floor(Math.random()*emojis.length)];document.body.appendChild(em);setTimeout(()=>em.remove(),13000)},3000);
+
+// Float keyframes
+const floatStyle=document.createElement('style');
+floatStyle.textContent='@keyframes floatE{0%{transform:translateY(0) rotate(0);opacity:.12}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}';
+document.head.appendChild(floatStyle);
+
+// ===== INIT =====
+renderProducts('all');
+</script>
+</body>
+</html>
